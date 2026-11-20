@@ -78,3 +78,39 @@ td:last-child{font-variant-numeric:tabular-nums;font-weight:600}
 footer{padding:20px 0;font-size:14px;text-align:center;background:var(--navy);color:#9fb0c9;font-family:'Bricolage Grotesque',sans-serif}
 @media(max-width:720px){.about{grid-template-columns:1fr}.about img{max-width:280px}section{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ── Smartwatch project page ─────────────────────────────── */
+.sw-eyebrow{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;display:block}
+.sw-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.sw-two-col.reverse .sw-panel{order:2}.sw-two-col.reverse .sw-img-box{order:1}
+.sw-spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.sw-spec-box{padding:20px 24px 20px 0;border-right:1px solid var(--line)}
+.sw-spec-box:last-child{border-right:0;padding-right:0}
+.sw-spec-box h4{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin:0 0 8px;padding-top:14px;position:relative}
+.sw-spec-box h4::before{content:"";position:absolute;top:-1px;left:0;width:28px;border-top:3px solid var(--gold)}
+.sw-spec-box p{font-size:15px;margin:0;line-height:1.6}
+.sw-panel{background:var(--mist);border:1px solid var(--line);padding:24px}
+.sw-panel h3{font-size:19px;margin:8px 0 10px}
+.sw-panel p{font-size:16px;margin:0 0 10px;max-width:52ch}
+.sw-panel p:last-of-type{margin-bottom:0}
+.sw-clean-list{list-style:none;margin:12px 0 0;padding:0}
+.sw-clean-list li{position:relative;padding-left:16px;margin-bottom:8px;font-size:15px}
+.sw-clean-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--gold);border-radius:1px}
+.sw-img-box{position:relative;border:1px solid var(--line);padding:8px;background:var(--mist);margin:0}
+.sw-img-box::before,.sw-img-box::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;z-index:1}
+.sw-img-box::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+.sw-img-box::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold)}
+.sw-img-box img{width:100%;display:block;object-fit:cover;min-height:200px;background:var(--mist)}
+.sw-img-frame{position:relative;border:1px solid var(--line);padding:8px;background:var(--mist);margin:0}
+.sw-img-frame::before,.sw-img-frame::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;z-index:1}
+.sw-img-frame::before{top:-1px;left:-1px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+.sw-img-frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold)}
+.sw-img-frame img{width:100%;display:block;object-fit:cover;min-height:260px;max-height:400px;background:var(--mist)}
+.sw-caption{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:.04em;color:color-mix(in srgb,var(--ink) 50%,transparent);margin:8px 2px 0;line-height:1.5;display:block}
+.sw-caption strong{color:var(--gold);font-weight:700}
+.sw-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sw-media-grid .sw-img-box img{aspect-ratio:4/3;min-height:0}
+.sw-reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.sw-reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:720px){.sw-two-col,.sw-spec-grid,.sw-media-grid{grid-template-columns:1fr}.sw-two-col.reverse .sw-panel,.sw-two-col.reverse .sw-img-box{order:initial}.sw-spec-box{border-right:0;border-bottom:1px solid var(--line);padding-right:0}.sw-spec-box:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:reduce){.sw-reveal{opacity:1;transform:none;transition:none}}

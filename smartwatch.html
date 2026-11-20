@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biometric Smartwatch | Zoe Lahanas</title><meta name="description" content="Electromechanical packaging and iterative design of a biometric smartwatch — Hands-on PCB Engineering, UC Berkeley.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+
+<header class="site"><nav aria-label="Main"><a class="brand" href="index.html">Zoe Lahanas</a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="natural-machines.html">Natural Machines</a><a href="stone-creek.html">Stone Creek</a><a href="smartwatch.html" aria-current="page">Smartwatch</a><a href="athletics.html">Athletics</a></nav></header>
+
+<div class="page-head"><div class="wrap">
+<p style="margin:0 0 6px;font-size:16px;color:rgba(253,181,21,0.7);font-family:'Bricolage Grotesque',sans-serif;font-weight:500">Spring 2026</p>
+<h1>Biometric Smartwatch</h1>
+<div class="intern-meta"><dl>
+<div><dt>Program</dt><dd>Hands-on PCB Engineering (HOPE)</dd></div>
+<div><dt>Focus</dt><dd>Electromechanical Packaging</dd></div>
+<div><dt>Duration</dt><dd>January – June 2026</dd></div>
+</dl></div>
+</div></div>
+
+<!-- OVERVIEW -->
+<section>
+<div class="wrap">
+<div class="sw-two-col" style="align-items:center">
+<div>
+<p class="sw-eyebrow">Overview</p>
+<h2>Packaging electronics in a wearable</h2>
+<p style="max-width:52ch;margin-top:12px">This project was a hands-on exercise in mechanical packaging around electronics. I designed and 3D-printed the enclosure and strap around a custom PCB, touchscreen, LiPo battery, push buttons, and biometric sensors.</p>
+<p style="max-width:52ch">The challenge was not simply fitting everything into a small case — every component had different mechanical, thermal, and usability requirements, and changing one often created a new problem elsewhere.</p>
+<div class="tags" style="margin-top:16px"><li class="tag">3D Printing (FDM)</li><li class="tag">SolidWorks</li><li class="tag">PCB Design</li><li class="tag">Tolerance Analysis</li><li class="tag">LiPo Battery Systems</li><li class="tag">Biometric Sensors</li><li class="tag">Iterative Prototyping</li></div>
+</div>
+<figure class="sw-img-frame">
+<img src="assets/sw-watch-final.jpg" alt="Finished biometric smartwatch">
+<figcaption class="sw-caption"><strong>Fig. 1</strong> The finished biometric smartwatch after six iterations of enclosure and PCB redesign.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- COMPONENTS -->
+<section>
+<div class="wrap">
+<p class="sw-eyebrow">Components</p>
+<h2 style="margin-bottom:24px">What was inside the case</h2>
+<div class="sw-spec-grid">
+<div class="sw-spec-box">
+<h4>Custom PCB</h4>
+<p>Designed and manufactured in-house with schematics and layout for heart rate monitoring, temperature sensing, and display control. Required two board revisions.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Enclosure and Strap</h4>
+<p>FDM 3D-printed in PLA across multiple revisions. Internal geometry evolved to accommodate separate compartments for battery, PCB, and display.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Biometric Sensors</h4>
+<p>0603-scale components requiring consistent, flush skin contact. Placement was dictated by biology, not PCB layout convenience — a key driver of the double-sided board redesign.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CHALLENGE 01 -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Challenge 01</p>
+<h3>Enclosure Tolerances</h3>
+<p>A CAD model that looked perfectly constrained did not always produce a part that fit correctly after FDM printing. The process introduces dimensional variation that a theoretical model cannot predict.</p>
+<ul class="sw-clean-list">
+<li>Too tight: PCB and display were difficult to assemble and risked damage</li>
+<li>Too loose: electronics shifted inside the case during wear, stressing solder joints</li>
+<li>Iterated internal dimensions and clearances across multiple print cycles</li>
+<li>Target: secure retention with realistic manufacturing variation, not theoretical fit</li>
+</ul>
+</div>
+<figure class="sw-img-box">
+<img src="assets/sw-enclosure-print.jpg" alt="3D-printed enclosure next to PCB during fit check">
+<figcaption class="sw-caption"><strong>Fig. 2</strong> Enclosure fit check — evaluating clearance between the PCB, display, and printed case interior.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- CHALLENGE 02 -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/sw-sensors-pcb.jpg" alt="Close-up of 0603 biometric sensors on the PCB">
+<figcaption class="sw-caption"><strong>Fig. 3</strong> 0603-scale biometric sensors on the PCB — their position required the enclosure to press them flush against skin.</figcaption>
+</figure>
+<div class="sw-panel">
+<p class="sw-eyebrow">Challenge 02</p>
+<h3>Biometric Sensor Placement</h3>
+<p>The biometric sensors needed reliable skin contact to function — which meant their position in the enclosure was driven by biology, not by what was convenient for the PCB layout.</p>
+<ul class="sw-clean-list">
+<li>0603-scale components: tiny surface area, sensitive to standoff distance</li>
+<li>Too far from skin: inconsistent or no readings</li>
+<li>Too proud: pressure points that made the watch uncomfortable during long wear</li>
+<li>First indication that the PCB layout and enclosure geometry could not be designed independently</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CHALLENGE 03 -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Challenge 03 — System-level failure</p>
+<h3>PCB Version 1: The Integration Problem</h3>
+<p>The first PCB was electrically functional — it passed every circuit-level test. But when assembled into an actual wearable, a single layout decision made the device unusable.</p>
+<ul class="sw-clean-list">
+<li>Biometric sensors and push buttons were on the same side of the board</li>
+<li>Sensors toward wrist: good contact, buttons completely inaccessible</li>
+<li>Buttons toward wrist: accessible, sensors blocked from skin</li>
+<li>No orientation made both work simultaneously</li>
+<li>The electronics worked. The product didn't.</li>
+</ul>
+</div>
+<figure class="sw-img-box">
+<img src="assets/sw-pcb-v1.jpg" alt="First PCB version showing same-side sensor and button layout">
+<figcaption class="sw-caption"><strong>Fig. 4</strong> PCB version 1 — sensors and buttons on the same face, creating an irreconcilable orientation conflict.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- CHALLENGE 04 -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/sw-pcb-v2.jpg" alt="Double-sided PCB with sensors on bottom face, buttons on top">
+<figcaption class="sw-caption"><strong>Fig. 5</strong> PCB version 2 — sensors on the bottom face against the wrist, buttons on the top face facing out.</figcaption>
+</figure>
+<div class="sw-panel">
+<p class="sw-eyebrow">Challenge 04 — The redesign</p>
+<h3>PCB Version 2: Double-Sided Layout</h3>
+<p>The only real solution was to rethink the board from scratch — this time designing the PCB and mechanical enclosure together as a single system, neither one leading the other.</p>
+<ul class="sw-clean-list">
+<li>Double-sided PCB: sensors face the wrist, buttons face out</li>
+<li>Enclosure geometry reinforces both orientations simultaneously</li>
+<li>Board layout constrained enclosure geometry — and vice versa</li>
+<li>Neither the electrical nor mechanical design could be finalized first</li>
+<li>This was the core insight: electromechanical design requires co-development, not sequence</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CHALLENGE 05 -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Challenge 05 — Thermal failure</p>
+<h3>Battery Heat and Internal Compartments</h3>
+<p>Once the double-sided PCB solved the layout problem, a new failure emerged during extended testing. With the LiPo battery packaged directly against the PCB, the board ran dangerously hot.</p>
+<ul class="sw-clean-list">
+<li>Battery heat conducted directly into the PCB under normal operation</li>
+<li>Invisible in schematics or CAD — only appeared with the assembled device running</li>
+<li>Fix: separate internal compartments for battery, PCB, and display</li>
+<li>Each compartment added new constraints: clearance, wiring routing, screen-to-case fit</li>
+<li>Every solution introduced a new round of iteration</li>
+</ul>
+</div>
+<figure class="sw-img-box">
+<img src="assets/sw-compartments.jpg" alt="Internal compartment layout separating battery, PCB, and display">
+<figcaption class="sw-caption"><strong>Fig. 6</strong> Redesigned internal enclosure with separate compartments for battery, PCB, and touchscreen.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- PROCESS COLLAGE -->
+<section class="sw-reveal">
+<div class="wrap">
+<p class="sw-eyebrow">Iteration process</p>
+<h2 style="margin-bottom:24px">Build, test, fail, repeat</h2>
+<div class="sw-media-grid">
+<figure class="sw-img-box">
+<img src="assets/sw-process-1.jpg" alt="Early enclosure prototype">
+<figcaption class="sw-caption"><strong>Fig. 7</strong> First enclosure print — evaluating overall form and strap geometry.</figcaption>
+</figure>
+<figure class="sw-img-box">
+<img src="assets/sw-process-2.jpg" alt="PCB testing on breadboard">
+<figcaption class="sw-caption"><strong>Fig. 8</strong> PCB and sensor validation before final enclosure fit.</figcaption>
+</figure>
+<figure class="sw-img-box">
+<img src="assets/sw-process-3.jpg" alt="Assembly with double-sided PCB">
+<figcaption class="sw-caption"><strong>Fig. 9</strong> Assembly test with PCB version 2 — checking button access and sensor alignment simultaneously.</figcaption>
+</figure>
+<figure class="sw-img-box">
+<img src="assets/sw-process-4.jpg" alt="Final assembly and strap">
+<figcaption class="sw-caption"><strong>Fig. 10</strong> Final assembly — compartmentalized enclosure, routed wiring, and fitted touchscreen.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- OUTCOME -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div>
+<p class="sw-eyebrow">Outcome</p>
+<h2>What the iterations built</h2>
+</div>
+<div>
+<p>The finished smartwatch was not the result of one successful design. It was the product of six rounds of assembly, testing, failure identification, and redesign — each cycle turning a physical failure into a better mechanical decision.</p>
+<p>This project taught me that successful electromechanical design requires simultaneously balancing tolerances, thermal behavior, sensor placement, button accessibility, manufacturability, assembly sequence, and human interaction — all within a single physical system that fits on a wrist.</p>
+<p>Most importantly, it taught me to treat physical failures as useful design information. A prototype that fails tells you something a CAD model never can.</p>
+<div class="btns" style="margin-top:20px"><a class="btn blue" href="assets/Biometic_Smart_Watch_Presentation.pdf" download>Download full presentation</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2>
+<p>Recruiting for an internship or co-op? I'd love to hear from you at <a href="mailto:zoelahanas@berkeley.edu">zoelahanas@berkeley.edu</a>.</p>
+<div class="btns"><a class="btn primary" href="mailto:zoelahanas@berkeley.edu">Email me</a>
+<a class="btn" href="https://www.linkedin.com/in/zoe-lahanas" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="assets/Zoe_Lahanas_Resume.pdf" download>Download resume</a></div></div></section>
+<footer>&copy; 2026 Zoe Lahanas</footer>
+
+<script>
+(function(){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  },{threshold:0.07});
+  document.querySelectorAll('.sw-reveal').forEach(function(el){ obs.observe(el); });
+})();
+</script>
+</body></html>
