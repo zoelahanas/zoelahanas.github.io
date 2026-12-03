@@ -27,8 +27,8 @@
 <div class="tags" style="margin-top:16px"><li class="tag">3D Printing (FDM)</li><li class="tag">SolidWorks</li><li class="tag">PCB Design</li><li class="tag">Tolerance Analysis</li><li class="tag">LiPo Battery Systems</li><li class="tag">Biometric Sensors</li><li class="tag">Iterative Prototyping</li></div>
 </div>
 <figure class="sw-img-frame">
-<img src="assets/sw-watch-final.jpg" alt="Finished biometric smartwatch">
-<figcaption class="sw-caption"><strong>Fig. 1</strong> The finished biometric smartwatch after six iterations of enclosure and PCB redesign.</figcaption>
+<img src="assets/sw-watch-final.jpg" alt="Finished biometric smartwatch worn on the wrist">
+<figcaption class="sw-caption"><strong>Fig. 1</strong> The finished biometric smartwatch worn on the wrist, with the OLED display showing biometric data.</figcaption>
 </figure>
 </div>
 </div>
@@ -42,7 +42,7 @@
 <div class="sw-spec-grid">
 <div class="sw-spec-box">
 <h4>Custom PCB</h4>
-<p>Designed and manufactured in-house with schematics and layout for heart rate monitoring, temperature sensing, and display control. Required two board revisions.</p>
+<p>Designed and manufactured in-house with schematics and layout for biometric sensing and display control. Required two board revisions.</p>
 </div>
 <div class="sw-spec-box">
 <h4>Enclosure and Strap</h4>
@@ -50,7 +50,7 @@
 </div>
 <div class="sw-spec-box">
 <h4>Biometric Sensors</h4>
-<p>0603-scale components requiring consistent, flush skin contact. Placement was dictated by biology, not PCB layout convenience — a key driver of the double-sided board redesign.</p>
+<p>Small-scale components requiring consistent, flush skin contact. Placement was dictated by biology, not PCB layout convenience — a key driver of the double-sided board redesign.</p>
 </div>
 </div>
 </div>
@@ -72,8 +72,8 @@
 </ul>
 </div>
 <figure class="sw-img-box">
-<img src="assets/sw-enclosure-print.jpg" alt="3D-printed enclosure next to PCB during fit check">
-<figcaption class="sw-caption"><strong>Fig. 2</strong> Enclosure fit check — evaluating clearance between the PCB, display, and printed case interior.</figcaption>
+<img src="assets/sw-pcb-back.jpg" alt="Back of the watch on the wrist with PCB exposed showing ESP32 and components">
+<figcaption class="sw-caption"><strong>Fig. 2</strong> Back of the watch on the wrist with the PCB exposed — showing the ESP32 module, push buttons, and wiring during early assembly and fit testing.</figcaption>
 </figure>
 </div>
 </div>
@@ -84,15 +84,18 @@
 <div class="wrap">
 <div class="sw-two-col reverse">
 <figure class="sw-img-box">
-<img src="assets/sw-sensors-pcb.jpg" alt="Close-up of 0603 biometric sensors on the PCB">
-<figcaption class="sw-caption"><strong>Fig. 3</strong> 0603-scale biometric sensors on the PCB — their position required the enclosure to press them flush against skin.</figcaption>
+<div style="display:flex;flex-direction:column;gap:12px">
+<img src="assets/sw-pcb-bottom.jpg" alt="Underside of the PCB showing soldered components and USB connector">
+<img src="assets/sw-cad-sketch.jpg" alt="SolidWorks base frame sketch showing sensor pocket and PCB footprint">
+</div>
+<figcaption class="sw-caption"><strong>Fig. 3a</strong> Underside of the PCB showing soldered components and the USB connector. <strong>Fig. 3b</strong> SolidWorks base frame sketch designed around sensor placement and PCB footprint constraints.</figcaption>
 </figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Challenge 02</p>
 <h3>Biometric Sensor Placement</h3>
 <p>The biometric sensors needed reliable skin contact to function — which meant their position in the enclosure was driven by biology, not by what was convenient for the PCB layout.</p>
 <ul class="sw-clean-list">
-<li>0603-scale components: tiny surface area, sensitive to standoff distance</li>
+<li>Small-scale components: tiny surface area, sensitive to standoff distance</li>
 <li>Too far from skin: inconsistent or no readings</li>
 <li>Too proud: pressure points that made the watch uncomfortable during long wear</li>
 <li>First indication that the PCB layout and enclosure geometry could not be designed independently</li>
@@ -102,60 +105,42 @@
 </div>
 </section>
 
-<!-- CHALLENGE 03 -->
+<!-- CHALLENGE 03 — combined problem + solution -->
 <section class="sw-reveal">
 <div class="wrap">
 <div class="sw-two-col">
 <div class="sw-panel">
-<p class="sw-eyebrow">Challenge 03 — System-level failure</p>
-<h3>PCB Version 1: The Integration Problem</h3>
+<p class="sw-eyebrow">Challenge 03 — System-level failure and redesign</p>
+<h3>PCB Layout: Orientation Conflict and Double-Sided Solution</h3>
 <p>The first PCB was electrically functional — it passed every circuit-level test. But when assembled into an actual wearable, a single layout decision made the device unusable.</p>
 <ul class="sw-clean-list">
-<li>Biometric sensors and push buttons were on the same side of the board</li>
+<li>Biometric sensors and push buttons were on the same side of the board — no orientation made both work simultaneously</li>
 <li>Sensors toward wrist: good contact, buttons completely inaccessible</li>
 <li>Buttons toward wrist: accessible, sensors blocked from skin</li>
-<li>No orientation made both work simultaneously</li>
 <li>The electronics worked. The product didn't.</li>
+<li>Solution: double-sided PCB with sensors on the bottom face against the wrist and buttons on the top face facing out</li>
+<li>PCB layout and enclosure geometry had to be co-developed — neither could be finalized first</li>
+<li>Core insight: electromechanical design requires co-development, not sequence</li>
 </ul>
 </div>
 <figure class="sw-img-box">
-<img src="assets/sw-pcb-v1.jpg" alt="First PCB version showing same-side sensor and button layout">
-<figcaption class="sw-caption"><strong>Fig. 4</strong> PCB version 1 — sensors and buttons on the same face, creating an irreconcilable orientation conflict.</figcaption>
+<img src="assets/sw-pcb-layout.png" alt="KiCad PCB layout showing double-sided component placement for revision 2">
+<figcaption class="sw-caption"><strong>Fig. 4</strong> KiCad PCB layout for revision 2 — biometric sensors routed to the bottom face against the wrist, push buttons on the top face facing out.</figcaption>
 </figure>
 </div>
 </div>
 </section>
 
-<!-- CHALLENGE 04 -->
+<!-- CHALLENGE 04 (was 05) -->
 <section class="sw-reveal">
 <div class="wrap">
 <div class="sw-two-col reverse">
 <figure class="sw-img-box">
-<img src="assets/sw-pcb-v2.jpg" alt="Double-sided PCB with sensors on bottom face, buttons on top">
-<figcaption class="sw-caption"><strong>Fig. 5</strong> PCB version 2 — sensors on the bottom face against the wrist, buttons on the top face facing out.</figcaption>
+<img src="assets/sw-enclosure-exploded.png" alt="Exploded SolidWorks view of the three-piece enclosure">
+<figcaption class="sw-caption"><strong>Fig. 6</strong> Exploded SolidWorks view of the three-piece enclosure. Top is the display bezel with the screen opening. Middle is the battery tray. Bottom is the PCB housing with mounting features.</figcaption>
 </figure>
 <div class="sw-panel">
-<p class="sw-eyebrow">Challenge 04 — The redesign</p>
-<h3>PCB Version 2: Double-Sided Layout</h3>
-<p>The only real solution was to rethink the board from scratch — this time designing the PCB and mechanical enclosure together as a single system, neither one leading the other.</p>
-<ul class="sw-clean-list">
-<li>Double-sided PCB: sensors face the wrist, buttons face out</li>
-<li>Enclosure geometry reinforces both orientations simultaneously</li>
-<li>Board layout constrained enclosure geometry — and vice versa</li>
-<li>Neither the electrical nor mechanical design could be finalized first</li>
-<li>This was the core insight: electromechanical design requires co-development, not sequence</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<!-- CHALLENGE 05 -->
-<section class="sw-reveal">
-<div class="wrap">
-<div class="sw-two-col">
-<div class="sw-panel">
-<p class="sw-eyebrow">Challenge 05 — Thermal failure</p>
+<p class="sw-eyebrow">Challenge 04 — Thermal failure</p>
 <h3>Battery Heat and Internal Compartments</h3>
 <p>Once the double-sided PCB solved the layout problem, a new failure emerged during extended testing. With the LiPo battery packaged directly against the PCB, the board ran dangerously hot.</p>
 <ul class="sw-clean-list">
@@ -166,10 +151,6 @@
 <li>Every solution introduced a new round of iteration</li>
 </ul>
 </div>
-<figure class="sw-img-box">
-<img src="assets/sw-compartments.jpg" alt="Internal compartment layout separating battery, PCB, and display">
-<figcaption class="sw-caption"><strong>Fig. 6</strong> Redesigned internal enclosure with separate compartments for battery, PCB, and touchscreen.</figcaption>
-</figure>
 </div>
 </div>
 </section>
@@ -181,20 +162,20 @@
 <h2 style="margin-bottom:24px">Build, test, fail, repeat</h2>
 <div class="sw-media-grid">
 <figure class="sw-img-box">
-<img src="assets/sw-process-1.jpg" alt="Early enclosure prototype">
-<figcaption class="sw-caption"><strong>Fig. 7</strong> First enclosure print — evaluating overall form and strap geometry.</figcaption>
+<img src="assets/sw-pcb-bench-test.jpg" alt="PCB connected to test probes on the bench during electrical validation">
+<figcaption class="sw-caption"><strong>Fig. 7</strong> PCB connected to test probes on the bench during electrical validation of power, signals, and sensor circuits.</figcaption>
 </figure>
 <figure class="sw-img-box">
-<img src="assets/sw-process-2.jpg" alt="PCB testing on breadboard">
-<figcaption class="sw-caption"><strong>Fig. 8</strong> PCB and sensor validation before final enclosure fit.</figcaption>
+<img src="assets/sw-reflow-oven.jpg" alt="PCB in the T-962 infrared reflow oven during surface-mount soldering">
+<figcaption class="sw-caption"><strong>Fig. 8</strong> PCB in the T-962 infrared reflow oven during surface-mount component soldering.</figcaption>
 </figure>
 <figure class="sw-img-box">
-<img src="assets/sw-process-3.jpg" alt="Assembly with double-sided PCB">
-<figcaption class="sw-caption"><strong>Fig. 9</strong> Assembly test with PCB version 2 — checking button access and sensor alignment simultaneously.</figcaption>
+<img src="assets/sw-display-live.jpg" alt="Live display showing real-time steps, skin temperature, pressure, altitude, and weather">
+<figcaption class="sw-caption"><strong>Fig. 9</strong> Live display output during firmware testing, showing real-time steps, skin temperature, pressure, altitude, and weather data.</figcaption>
 </figure>
 <figure class="sw-img-box">
-<img src="assets/sw-process-4.jpg" alt="Final assembly and strap">
-<figcaption class="sw-caption"><strong>Fig. 10</strong> Final assembly — compartmentalized enclosure, routed wiring, and fitted touchscreen.</figcaption>
+<img src="assets/sw-watch-wires.jpg" alt="Assembled watch on the wrist with external wiring routed out during integration testing">
+<figcaption class="sw-caption"><strong>Fig. 10</strong> Assembled watch worn on the wrist with external wiring still routed out during integration testing, before final cable management.</figcaption>
 </figure>
 </div>
 </div>
