@@ -27,14 +27,14 @@
 <div class="tags" style="margin-top:16px"><li class="tag">ESP32</li><li class="tag">MicroPython</li><li class="tag">ESP-NOW</li><li class="tag">Python</li><li class="tag">MIDI</li><li class="tag">IoT</li><li class="tag">Wireless Communication</li><li class="tag">Embedded Systems</li></div>
 </div>
 <figure class="sw-img-frame">
-<img src="assets/bs-title-slide.jpg" alt="BeatSync title slide — Interactive DJ Training Board, ME100, Fall 2026">
-<figcaption class="sw-caption"><strong>Fig. 1</strong> BeatSync — Interactive DJ Training Board. ME100, Fall 2026. Team: Natalie Wang, Zoe Lahanas, Giada Aviles.</figcaption>
+<img src="assets/bs-board.jpg" alt="The BeatSync board on a desk showing rotary encoders, breadboards, sliders, and wiring">
+<figcaption class="sw-caption"><strong>Fig. 1</strong> The BeatSync board during the live demonstration — rotary jog wheels, linear sliders, and the full wiring layout visible.</figcaption>
 </figure>
 </div>
 </div>
 </section>
 
-<!-- SENSORS -->
+<!-- SENSORS GRID -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Sensors</p>
@@ -71,6 +71,22 @@
 <li>Touch position is read continuously and translated into a MIDI value sent to Mixxx in real time</li>
 </ul>
 </div>
+<figure class="sw-img-box">
+<img src="assets/bs-crossfader.jpg" alt="Finger sliding across the Bela Trill Bar crossfader during demonstration">
+<figcaption class="sw-caption"><strong>Fig. 2</strong> Finger on the Bela Trill Bar crossfader — sliding along the strip gradually transitions between Deck A and Deck B in Mixxx.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- SENSOR 02 — TEMPO SLIDERS -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/bs-title-slide.jpg" alt="BeatSync title slide — Interactive DJ Training Board">
+<figcaption class="sw-caption"><strong>Fig. 3</strong> BeatSync — Interactive DJ Training Board. ME100, Fall 2026. Team: Natalie Wang, Zoe Lahanas, Giada Aviles.</figcaption>
+</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Sensor 02</p>
 <h3>Tempo Sliders — Linear Potentiometers</h3>
@@ -93,20 +109,24 @@
 <div class="sw-panel">
 <p class="sw-eyebrow">Sensor 03</p>
 <h3>Jog Wheels — Rotary Encoders</h3>
-<p>Two rotary encoders function as jog wheels, one per deck. Rather than duplicating the tempo sliders, they were assigned a different function: playback position control. The ESP32 detects the direction and speed of rotation to scrub through the track.</p>
+<p>Two rotary encoders function as jog wheels, one per deck. Rather than duplicating the tempo sliders, they were assigned a different function: playback position control. The ESP32 detects direction of rotation to scrub through the track.</p>
 <ul class="sw-clean-list">
 <li>Clockwise rotation: fast-forward through the track</li>
 <li>Counterclockwise: rewind</li>
-<li>Used to quickly navigate to a specific section and align the beat grid of two songs</li>
+<li>Used to navigate to a specific section and align the beat grid of two songs</li>
 <li>Beat alignment is the core DJ skill BeatSync is designed to train</li>
 <li>The vibration motors respond directly to whether the jog wheels have successfully aligned the beats</li>
 </ul>
 </div>
+<figure class="sw-img-box">
+<img src="assets/bs-encoders.jpg" alt="Two rotary encoder jog wheels mounted on the BeatSync breadboard">
+<figcaption class="sw-caption"><strong>Fig. 4</strong> The two rotary encoder jog wheels — one per deck, used to fast-forward and rewind tracks to align beat grids.</figcaption>
+</figure>
 </div>
 </div>
 </section>
 
-<!-- ACTUATORS -->
+<!-- ACTUATORS GRID -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Actuators</p>
@@ -131,7 +151,11 @@
 <!-- ACTUATOR 01 — LEDs -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/bs-leds-green.jpg" alt="BeatSync board with green LED strip fully lit, indicating matched tempos">
+<figcaption class="sw-caption"><strong>Fig. 5</strong> Green LED strip fully lit during the live demo — BPM difference under 2, confirming the tracks are matched and ready to crossfade.</figcaption>
+</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 01</p>
 <h3>RGB LEDs — Tempo Mismatch Indicator</h3>
@@ -144,6 +168,14 @@
 <li>Color is computed from live BPM data streamed from Mixxx through the Python bridge</li>
 </ul>
 </div>
+</div>
+</div>
+</section>
+
+<!-- ACTUATOR 02 — VIBRATION -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 02</p>
 <h3>Vibration Motors — Beat Alignment Feedback</h3>
@@ -152,9 +184,13 @@
 <li>Motors activate when beats are misaligned between the two decks</li>
 <li>Haptic prompt: use the jog wheels to fast-forward or rewind one track</li>
 <li>Motors stop automatically once beat phases are synchronized</li>
-<li>Closing the loop: motor off is confirmation of successful alignment</li>
+<li>Motor off = confirmation of successful alignment</li>
 </ul>
 </div>
+<figure class="sw-img-box">
+<img src="assets/bs-vibration-motor.jpg" alt="Vibration motor held in hand with the BeatSync board in background">
+<figcaption class="sw-caption"><strong>Fig. 6</strong> The vibration motor — activates when beat phases are misaligned and stops once the jog wheels bring the tracks into sync.</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -162,7 +198,11 @@
 <!-- ACTUATOR 03 — SPEAKER -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/bs-speaker-demo.jpg" alt="Mini speaker held up during demonstration with BeatSync board in background">
+<figcaption class="sw-caption"><strong>Fig. 7</strong> The mini speaker — plays ascending notes for harmonically compatible tracks, descending notes when the keys conflict.</figcaption>
+</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 03</p>
 <h3>Speaker — Harmonic Compatibility Feedback</h3>
@@ -181,43 +221,45 @@
 <!-- ARCHITECTURE -->
 <section class="sw-reveal">
 <div class="wrap">
-<p class="sw-eyebrow">System Architecture</p>
-<h2 style="margin-bottom:24px">How the pipeline works</h2>
 <div class="sw-two-col">
 <div class="sw-panel">
+<p class="sw-eyebrow">System Architecture</p>
+<h3>How the pipeline works</h3>
 <p>BeatSync is a bidirectional system — sensor data flows from the hardware into Mixxx, and performance feedback flows back out to the actuators. Five distinct layers make this loop possible.</p>
 <ul class="sw-clean-list">
-<li><strong>Sensor layer:</strong> Five physical sensors on ESP32 #1 — two rotary encoders, two linear potentiometers, one capacitive touch bar</li>
+<li><strong>Sensor layer:</strong> Five sensors on ESP32 #1 — two rotary encoders, two linear potentiometers, one capacitive touch bar</li>
 <li><strong>Wireless transmission:</strong> ESP32 #1 packages and sends sensor data to ESP32 #2 over ESP-NOW</li>
-<li><strong>Python bridge:</strong> ESP32 #2 forwards data to a laptop via USB serial. A custom Python script translates serial sensor data into MIDI commands sent to Mixxx through virtual MIDI ports (loopMIDI)</li>
-<li><strong>DJ software:</strong> Mixxx processes MIDI controls and plays audio. A custom JavaScript mapping polls BPM, beat phase, and musical key, sending feedback MIDI messages back through the Python bridge</li>
-<li><strong>Actuator layer:</strong> Python bridge forwards feedback commands to ESP32 #2, which drives the LED strips, vibration motors, and speaker</li>
+<li><strong>Python bridge:</strong> ESP32 #2 forwards data to a laptop via USB serial. A custom Python script translates serial data into MIDI commands sent to Mixxx through virtual MIDI ports (loopMIDI)</li>
+<li><strong>DJ software:</strong> Mixxx processes MIDI controls and plays audio. A custom JavaScript mapping polls BPM, beat phase, and musical key, sending feedback back through the Python bridge</li>
+<li><strong>Actuator layer:</strong> Python bridge forwards feedback to ESP32 #2, which drives the LED strips, vibration motors, and speaker</li>
 </ul>
 </div>
+<figure class="sw-img-box">
+<img src="assets/bs-wiring-diagram.jpg" alt="Hand-drawn wiring diagram for ESP32 #1 showing rotary encoders, sliders, and crossfader connections">
+<figcaption class="sw-caption"><strong>Fig. 8</strong> Wiring diagram for ESP32 #1 — showing GPIO connections for both rotary encoders, both tempo sliders, and the crossfader via I2C.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- MIXXX -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/bs-mixxx.jpg" alt="Mixxx DJ software running with two tracks loaded and BeatSync controls active">
+<figcaption class="sw-caption"><strong>Fig. 9</strong> Mixxx running with two tracks loaded — The Spins (120 BPM) and The Less I Know the Better (123 BPM). Sensor data from the board controls playback in real time.</figcaption>
+</figure>
 <div class="sw-panel">
-<p class="sw-eyebrow" style="margin-top:0">GPIO Mapping</p>
-<table style="width:100%;border-collapse:collapse;font-size:14px;font-family:'Bricolage Grotesque',sans-serif">
-<thead>
-<tr style="border-bottom:2px solid var(--gold)">
-<th style="text-align:left;padding:6px 8px;color:var(--gold)">Component</th>
-<th style="text-align:center;padding:6px 8px;color:var(--gold)">ESP</th>
-<th style="text-align:center;padding:6px 8px;color:var(--gold)">GPIO</th>
-</tr>
-</thead>
-<tbody>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder A — Ch. A</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">5</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder A — Ch. B</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">6</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder B — Ch. A</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">9</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder B — Ch. B</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">10</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Tempo slider A</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">8</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Tempo slider B</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">1</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Crossfader SDA</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">42</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Crossfader SCL</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">41</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Addressable RGB LEDs</td><td style="text-align:center;padding:6px 8px">#2</td><td style="text-align:center;padding:6px 8px">11</td></tr>
-<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Vibration motor</td><td style="text-align:center;padding:6px 8px">#2</td><td style="text-align:center;padding:6px 8px">10</td></tr>
-<tr><td style="padding:6px 8px">Mini speaker</td><td style="text-align:center;padding:6px 8px">#2</td><td style="text-align:center;padding:6px 8px">12</td></tr>
-</tbody>
-</table>
+<p class="sw-eyebrow">Software Integration</p>
+<h3>Mixxx + Python Bridge</h3>
+<p>Mixxx required a bidirectional communication layer that the ESP32 alone couldn't provide. A custom Python script acts as the bridge between serial sensor data and MIDI — translating physical inputs into DJ software controls and routing performance feedback back to the hardware.</p>
+<ul class="sw-clean-list">
+<li>loopMIDI creates virtual MIDI ports: BeatSync-Control (sensor → Mixxx) and BeatSync-Feedback (Mixxx → actuators)</li>
+<li>Custom JavaScript mapping in Mixxx polls BPM, beat phase, and musical key every cycle</li>
+<li>Python bridge decodes feedback MIDI and sends commands to ESP32 #2 over USB serial</li>
+<li>Full round-trip latency kept low enough for real-time haptic and visual response</li>
+</ul>
 </div>
 </div>
 </div>
