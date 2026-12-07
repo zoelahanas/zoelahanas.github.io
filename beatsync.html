@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatSync | Zoe Lahanas</title><meta name="description" content="BeatSync: an interactive DJ training board with physical controls and real-time feedback — ME100, UC Berkeley.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+
+<header class="site"><nav aria-label="Main"><a class="brand" href="index.html">Zoe Lahanas</a><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="natural-machines.html">Natural Machines</a><a href="stone-creek.html">Stone Creek</a><a href="smartwatch.html">Smartwatch</a><a href="beatsync.html" aria-current="page">BeatSync</a><a href="athletics.html">Athletics</a></nav></header>
+
+<div class="page-head"><div class="wrap">
+<p style="margin:0 0 6px;font-size:16px;color:rgba(253,181,21,0.7);font-family:'Bricolage Grotesque',sans-serif;font-weight:500">Fall 2026</p>
+<h1>BeatSync</h1>
+<div class="intern-meta"><dl>
+<div><dt>Program</dt><dd>Internet of Things (ME100)</dd></div>
+<div><dt>Focus</dt><dd>Embedded Systems &amp; Wireless Communication</dd></div>
+<div><dt>Team</dt><dd>Natalie Wang, Zoe Lahanas, Giada Aviles</dd></div>
+</dl></div>
+</div></div>
+
+<!-- OVERVIEW -->
+<section>
+<div class="wrap">
+<div class="sw-two-col" style="align-items:center">
+<div>
+<p class="sw-eyebrow">Overview</p>
+<h2>Teaching DJs through hardware</h2>
+<p style="max-width:52ch;margin-top:12px">BeatSync is an interactive DJ training board built for ME100 at UC Berkeley. It recreates the core functionality of a real DJ controller — crossfader, tempo sliders, jog wheels — while adding a multi-modal feedback system that teaches beginner DJs to match tempos and harmonize tracks without looking at a screen.</p>
+<p style="max-width:52ch">The system is built around two ESP32 microcontrollers communicating over ESP-NOW, a custom Python bridge that translates sensor data into MIDI commands, and a feedback loop that sends real-time performance data back to the hardware actuators.</p>
+<div class="tags" style="margin-top:16px"><li class="tag">ESP32</li><li class="tag">MicroPython</li><li class="tag">ESP-NOW</li><li class="tag">Python</li><li class="tag">MIDI</li><li class="tag">IoT</li><li class="tag">Wireless Communication</li><li class="tag">Embedded Systems</li></div>
+</div>
+<figure class="sw-img-frame">
+<img src="assets/bs-title-slide.jpg" alt="BeatSync title slide — Interactive DJ Training Board, ME100, Fall 2026">
+<figcaption class="sw-caption"><strong>Fig. 1</strong> BeatSync — Interactive DJ Training Board. ME100, Fall 2026. Team: Natalie Wang, Zoe Lahanas, Giada Aviles.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- SENSORS -->
+<section>
+<div class="wrap">
+<p class="sw-eyebrow">Sensors</p>
+<h2 style="margin-bottom:24px">Three inputs, three skills</h2>
+<div class="sw-spec-grid">
+<div class="sw-spec-box">
+<h4>Crossfader</h4>
+<p>Bela Trill Bar capacitive touch sensor communicating via I2C. Sliding left fades to Deck A, right to Deck B — intermediate positions blend both simultaneously.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Tempo Sliders</h4>
+<p>Two linear potentiometers, one per deck. Analog voltage is read by the ESP32 and mapped to BPM in Mixxx. Adjustment range: ±16% of original song tempo.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Jog Wheels</h4>
+<p>Two rotary encoders used as playback position controls. Clockwise fast-forwards, counterclockwise rewinds — letting DJs navigate to and align beats without changing tempo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SENSOR 01 — CROSSFADER -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 01</p>
+<h3>Crossfader — Bela Trill Bar</h3>
+<p>The crossfader is a Bela Trill Bar, a capacitive touch sensor that detects finger position along a linear strip. It communicates with the ESP32 through I2C and maps its output directly to Mixxx's crossfader control.</p>
+<ul class="sw-clean-list">
+<li>Far left: only Deck A is audible</li>
+<li>Far right: only Deck B is audible</li>
+<li>Any intermediate position: both decks blend proportionally</li>
+<li>Touch position is read continuously and translated into a MIDI value sent to Mixxx in real time</li>
+</ul>
+</div>
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 02</p>
+<h3>Tempo Sliders — Linear Potentiometers</h3>
+<p>Two linear potentiometers, one for each deck, control playback speed. As the slider moves, its changing analog voltage is converted to a digital value by the ESP32's ADC and mapped to a tempo offset in Mixxx.</p>
+<ul class="sw-clean-list">
+<li>Up = increase BPM, down = decrease BPM</li>
+<li>Range: ±16% of the original song's BPM</li>
+<li>Both decks adjusted independently</li>
+<li>Tempo changes are audible through the speaker in real time</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SENSOR 03 — JOG WHEELS -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 03</p>
+<h3>Jog Wheels — Rotary Encoders</h3>
+<p>Two rotary encoders function as jog wheels, one per deck. Rather than duplicating the tempo sliders, they were assigned a different function: playback position control. The ESP32 detects the direction and speed of rotation to scrub through the track.</p>
+<ul class="sw-clean-list">
+<li>Clockwise rotation: fast-forward through the track</li>
+<li>Counterclockwise: rewind</li>
+<li>Used to quickly navigate to a specific section and align the beat grid of two songs</li>
+<li>Beat alignment is the core DJ skill BeatSync is designed to train</li>
+<li>The vibration motors respond directly to whether the jog wheels have successfully aligned the beats</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ACTUATORS -->
+<section>
+<div class="wrap">
+<p class="sw-eyebrow">Actuators</p>
+<h2 style="margin-bottom:24px">Three outputs, one feedback loop</h2>
+<div class="sw-spec-grid">
+<div class="sw-spec-box">
+<h4>Addressable RGB LEDs</h4>
+<p>Flash to each deck's beat and change color based on BPM difference. Green &lt;2 BPM, yellow 2–10 BPM, red &gt;10 BPM. Visual tempo awareness without looking at the screen.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Vibration Motors</h4>
+<p>Activate when the beats of the two decks are misaligned. Provide haptic feedback prompting jog wheel correction. Stop automatically once beats are synchronized.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Mini Speaker</h4>
+<p>Plays three ascending notes when loaded songs share compatible musical keys, and two descending notes when they conflict — auditory harmonic compatibility feedback.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ACTUATOR 01 — LEDs -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Actuator 01</p>
+<h3>RGB LEDs — Tempo Mismatch Indicator</h3>
+<p>The addressable RGB LED strips give the user continuous, glanceable awareness of how well the two tracks are tempo-matched. Each strip flashes independently to its deck's beat, so the user can see beat alignment visually.</p>
+<ul class="sw-clean-list">
+<li>Left strip flashes to Deck A's beat, right strip to Deck B's beat</li>
+<li>Green: BPM difference &lt;2 — tracks are well-matched, safe to crossfade</li>
+<li>Yellow: BPM difference 2–10 — getting close, needs adjustment</li>
+<li>Red: BPM difference &gt;10 — significant mismatch, tracks will clash</li>
+<li>Color is computed from live BPM data streamed from Mixxx through the Python bridge</li>
+</ul>
+</div>
+<div class="sw-panel">
+<p class="sw-eyebrow">Actuator 02</p>
+<h3>Vibration Motors — Beat Alignment Feedback</h3>
+<p>While the LEDs indicate tempo difference, the vibration motors respond to beat phase alignment — whether the actual beats of the two songs land at the same moment. This is a subtler and more important skill for smooth mixing.</p>
+<ul class="sw-clean-list">
+<li>Motors activate when beats are misaligned between the two decks</li>
+<li>Haptic prompt: use the jog wheels to fast-forward or rewind one track</li>
+<li>Motors stop automatically once beat phases are synchronized</li>
+<li>Closing the loop: motor off is confirmation of successful alignment</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ACTUATOR 03 — SPEAKER -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div class="sw-panel">
+<p class="sw-eyebrow">Actuator 03</p>
+<h3>Speaker — Harmonic Compatibility Feedback</h3>
+<p>Beyond tempo, Mixxx also detects the musical key of each loaded track. BeatSync uses that information to give the user auditory feedback about whether the two songs will sound harmonically compatible when mixed together.</p>
+<ul class="sw-clean-list">
+<li>Compatible keys: speaker plays three ascending notes — a successful harmonic match</li>
+<li>Incompatible keys: speaker plays two descending notes — a harmonic conflict alert</li>
+<li>Key data flows from Mixxx's JavaScript mapping through the Python bridge to ESP32 #2</li>
+<li>Gives users harmonic awareness that professional DJs develop over years of experience</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="sw-reveal">
+<div class="wrap">
+<p class="sw-eyebrow">System Architecture</p>
+<h2 style="margin-bottom:24px">How the pipeline works</h2>
+<div class="sw-two-col">
+<div class="sw-panel">
+<p>BeatSync is a bidirectional system — sensor data flows from the hardware into Mixxx, and performance feedback flows back out to the actuators. Five distinct layers make this loop possible.</p>
+<ul class="sw-clean-list">
+<li><strong>Sensor layer:</strong> Five physical sensors on ESP32 #1 — two rotary encoders, two linear potentiometers, one capacitive touch bar</li>
+<li><strong>Wireless transmission:</strong> ESP32 #1 packages and sends sensor data to ESP32 #2 over ESP-NOW</li>
+<li><strong>Python bridge:</strong> ESP32 #2 forwards data to a laptop via USB serial. A custom Python script translates serial sensor data into MIDI commands sent to Mixxx through virtual MIDI ports (loopMIDI)</li>
+<li><strong>DJ software:</strong> Mixxx processes MIDI controls and plays audio. A custom JavaScript mapping polls BPM, beat phase, and musical key, sending feedback MIDI messages back through the Python bridge</li>
+<li><strong>Actuator layer:</strong> Python bridge forwards feedback commands to ESP32 #2, which drives the LED strips, vibration motors, and speaker</li>
+</ul>
+</div>
+<div class="sw-panel">
+<p class="sw-eyebrow" style="margin-top:0">GPIO Mapping</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px;font-family:'Bricolage Grotesque',sans-serif">
+<thead>
+<tr style="border-bottom:2px solid var(--gold)">
+<th style="text-align:left;padding:6px 8px;color:var(--gold)">Component</th>
+<th style="text-align:center;padding:6px 8px;color:var(--gold)">ESP</th>
+<th style="text-align:center;padding:6px 8px;color:var(--gold)">GPIO</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder A — Ch. A</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">5</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder A — Ch. B</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">6</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder B — Ch. A</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">9</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Rotary encoder B — Ch. B</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">10</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Tempo slider A</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">8</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Tempo slider B</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">1</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Crossfader SDA</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">42</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Crossfader SCL</td><td style="text-align:center;padding:6px 8px">#1</td><td style="text-align:center;padding:6px 8px">41</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Addressable RGB LEDs</td><td style="text-align:center;padding:6px 8px">#2</td><td style="text-align:center;padding:6px 8px">11</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.08)"><td style="padding:6px 8px">Vibration motor</td><td style="text-align:center;padding:6px 8px">#2</td><td style="text-align:center;padding:6px 8px">10</td></tr>
+<tr><td style="padding:6px 8px">Mini speaker</td><td style="text-align:center;padding:6px 8px">#2</td><td style="text-align:center;padding:6px 8px">12</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OUTCOME -->
+<section class="sw-reveal">
+<div class="wrap">
+<div class="sw-two-col">
+<div>
+<p class="sw-eyebrow">Outcome</p>
+<h2>Purposeful integration, end to end</h2>
+</div>
+<div>
+<p>Every sensor reading actively controls the music. Every actuator responds directly to the user's performance. No component was decorative — the system only works as intended when all five layers operate together as a closed feedback loop.</p>
+<p>BeatSync taught me that hardware-software co-design at the system level requires thinking in signals, not in components: what does data mean at each layer, how does it transform, and what does it feel like to the person holding the controller?</p>
+<p>The project was presented at the ME100 final demo day to instructors and industry professionals.</p>
+<div class="btns" style="margin-top:20px"><a class="btn blue" href="assets/ME100 Functionaility Report.pdf" download>Download functionality report</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2>
+<p>Recruiting for an internship or co-op? I'd love to hear from you at <a href="mailto:zoelahanas@berkeley.edu">zoelahanas@berkeley.edu</a>.</p>
+<div class="btns"><a class="btn primary" href="mailto:zoelahanas@berkeley.edu">Email me</a>
+<a class="btn" href="https://www.linkedin.com/in/zoe-lahanas" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="assets/Zoe_Lahanas_Resume.pdf" download>Download resume</a></div></div></section>
+<footer>&copy; 2026 Zoe Lahanas</footer>
+
+<script>
+(function(){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  },{threshold:0.07});
+  document.querySelectorAll('.sw-reveal').forEach(function(el){ obs.observe(el); });
+})();
+</script>
+</body></html>
