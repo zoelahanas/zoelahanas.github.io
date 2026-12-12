@@ -50,25 +50,11 @@
 </div>
 </section>
 
-<!-- SENSORS GRID -->
+<!-- SENSORS -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Sensors</p>
-<h2 style="margin-bottom:24px">Three inputs, three skills</h2>
-<div class="sw-spec-grid">
-<div class="sw-spec-box">
-<h4>Crossfader</h4>
-<p>Bela Trill Bar capacitive touch sensor via I2C. Sliding left fades to Deck A, right to Deck B — intermediate positions blend both simultaneously.</p>
-</div>
-<div class="sw-spec-box">
-<h4>Tempo Sliders</h4>
-<p>Two linear potentiometers, one per deck. Analog voltage mapped to BPM offset in Mixxx. Adjustment range: ±16% of original song tempo.</p>
-</div>
-<div class="sw-spec-box">
-<h4>Jog Wheels</h4>
-<p>Two rotary encoders for playback position control. Clockwise seeks forward, counterclockwise seeks backward — used to align beat grids without changing tempo.</p>
-</div>
-</div>
+<h2>Three inputs, three skills</h2>
 </div>
 </section>
 
@@ -98,15 +84,10 @@
 <!-- SENSOR 02 — TEMPO SLIDERS -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col reverse">
-<figure class="sw-img-box">
-<img src="assets/bs-crossfader.jpg" alt="Hand interacting with the BeatSync controller during demonstration">
-<figcaption class="sw-caption"><strong>Fig. 3</strong> Interacting with the controller during the live demo — sliders and jog wheels visible on the breadboard prototype.</figcaption>
-</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Sensor 02</p>
 <h3>Tempo Sliders — Linear Potentiometers</h3>
-<p>Two linear potentiometers, one for each deck, control playback speed. As the slider moves, its changing analog voltage is converted by the ESP32's ADC and mapped to a tempo offset in Mixxx.</p>
+<p style="max-width:60ch">Two linear potentiometers, one for each deck, control playback speed. As the slider moves, its changing analog voltage is converted by the ESP32's ADC and mapped to a tempo offset in Mixxx.</p>
 <ul class="sw-clean-list">
 <li>Up = increase BPM, down = decrease BPM</li>
 <li>Range: ±16% of the original song's BPM</li>
@@ -115,17 +96,15 @@
 </ul>
 </div>
 </div>
-</div>
 </section>
 
 <!-- SENSOR 03 — JOG WHEELS -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col">
 <div class="sw-panel">
 <p class="sw-eyebrow">Sensor 03</p>
 <h3>Jog Wheels — Rotary Encoders</h3>
-<p>Two rotary encoders function as jog wheels, one per deck. Rather than duplicating the tempo sliders, they were assigned a distinct role: playback position control. The ESP32 detects direction of rotation to scrub through the track.</p>
+<p style="max-width:60ch">Two rotary encoders function as jog wheels, one per deck. Rather than duplicating the tempo sliders, they were assigned a distinct role: playback position control. The ESP32 detects direction of rotation to scrub through the track.</p>
 <ul class="sw-clean-list">
 <li>Clockwise rotation: seek forward through the track</li>
 <li>Counterclockwise: seek backward</li>
@@ -134,48 +113,24 @@
 <li>The vibration motors respond directly to whether the jog wheels have successfully aligned the beats</li>
 </ul>
 </div>
-<figure class="sw-img-box">
-<img src="assets/bs-encoders.jpg" alt="Rotary encoder jog wheels on the BeatSync breadboard prototype">
-<figcaption class="sw-caption"><strong>Fig. 4</strong> Rotary encoder jog wheels during prototype testing — one per deck, used to fast-forward and rewind tracks to align beat grids.</figcaption>
-</figure>
-</div>
 </div>
 </section>
 
-<!-- ACTUATORS GRID -->
+<!-- ACTUATORS -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Actuators</p>
-<h2 style="margin-bottom:24px">Three outputs, one feedback loop</h2>
-<div class="sw-spec-grid">
-<div class="sw-spec-box">
-<h4>RGB LED Strips</h4>
-<p>Flash to each deck's beat and change color based on BPM difference: green ≤2 BPM, yellow 2–10 BPM, red &gt;10 BPM. Visual tempo awareness without looking at the screen.</p>
-</div>
-<div class="sw-spec-box">
-<h4>Vibration Motors</h4>
-<p>Once tempos are matched, the motor corresponding to the leading deck pulses until beats are aligned. Stops automatically on sync — motor off means beats are locked.</p>
-</div>
-<div class="sw-spec-box">
-<h4>Mini Speaker</h4>
-<p>Three ascending notes for harmonically compatible tracks. Two descending notes for a key conflict. Gives users harmonic awareness without music theory knowledge.</p>
-</div>
-</div>
+<h2>Three outputs, one feedback loop</h2>
 </div>
 </section>
 
 <!-- ACTUATOR 01 — LEDs -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col reverse">
-<figure class="sw-img-box">
-<img src="assets/bs-leds-green.jpg" alt="BeatSync board with green LED strip fully lit, indicating matched tempos">
-<figcaption class="sw-caption"><strong>Fig. 5</strong> Green LED strip fully lit during the live demo — BPM difference under 2, confirming the tracks are matched and ready to crossfade.</figcaption>
-</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 01</p>
 <h3>RGB LEDs — Tempo Mismatch Indicator</h3>
-<p>The addressable RGB LED strips give the user continuous, glanceable awareness of how well the two tracks are tempo-matched. Each strip flashes independently to its deck's beat, making beat alignment visible even without looking at the screen.</p>
+<p style="max-width:60ch">The addressable RGB LED strips give the user continuous, glanceable awareness of how well the two tracks are tempo-matched. Each strip flashes independently to its deck's beat, making beat alignment visible even without looking at the screen.</p>
 <ul class="sw-clean-list">
 <li>Left strip flashes to Deck A's beat, right strip to Deck B's beat</li>
 <li>Green: ≤2 BPM difference — tracks are matched, safe to crossfade</li>
@@ -185,29 +140,28 @@
 </ul>
 </div>
 </div>
-</div>
 </section>
 
 <!-- ACTUATOR 02 — VIBRATION -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col">
+<div class="sw-two-col reverse">
+<figure class="sw-img-box">
+<img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module showing speaker, vibration motors, and LED strips">
+<figcaption class="sw-caption"><strong>Fig. 3</strong> Top view of the feedback module — speaker grille in the center, two vibration motors on either side, LED strips at left and right.</figcaption>
+</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 02</p>
 <h3>Vibration Motors — Beat Alignment Feedback</h3>
 <p>Once the tempo sliders bring the two tracks within range, the vibration motors take over — signaling a subtler problem: even when tempos match, the actual beats of the two songs may not land at the same moment.</p>
 <ul class="sw-clean-list">
 <li>Triggers only after tempos are matched — the next level of correction</li>
-<li>The motor corresponding to the <em>leading deck</em> pulses until its beat aligns with the other</li>
+<li>The motor corresponding to the leading deck pulses until its beat aligns with the other</li>
 <li>Haptic prompt: use the jog wheels to seek the leading track into alignment</li>
 <li>Motors stop automatically once beat phases are synchronized</li>
 <li>Motor off = confirmed alignment — no screen check needed</li>
 </ul>
 </div>
-<figure class="sw-img-box">
-<img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module showing speaker, vibration motors, and LED strips">
-<figcaption class="sw-caption"><strong>Fig. 6</strong> Top view of the feedback module — speaker grille in the center, two vibration motors on either side, LED strips at left and right.</figcaption>
-</figure>
 </div>
 </div>
 </section>
@@ -215,22 +169,16 @@
 <!-- ACTUATOR 03 — SPEAKER -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col reverse">
-<figure class="sw-img-box">
-<img src="assets/bs-speaker-demo.jpg" alt="Mini speaker held up during demonstration">
-<figcaption class="sw-caption"><strong>Fig. 7</strong> The mini speaker — plays a 3-note ascending chime for harmonically compatible tracks and a 2-note descending chime for a key conflict.</figcaption>
-</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 03</p>
 <h3>Speaker — Harmonic Compatibility Feedback</h3>
-<p>Beyond tempo and beat, Mixxx also detects the musical key of each loaded track. BeatSync uses that information to give the user auditory feedback about whether the two songs will sound harmonically compatible when mixed together.</p>
+<p style="max-width:60ch">Beyond tempo and beat, Mixxx also detects the musical key of each loaded track. BeatSync uses that information to give the user auditory feedback about whether the two songs will sound harmonically compatible when mixed together.</p>
 <ul class="sw-clean-list">
 <li>Compatible keys: 3 ascending notes — a successful harmonic match</li>
 <li>Incompatible keys: 2 descending notes — a harmonic conflict alert</li>
 <li>Key data flows from Mixxx's JavaScript mapping through the Python bridge to ESP32 #2</li>
 <li>Gives users harmonic awareness that professional DJs develop over years</li>
 </ul>
-</div>
 </div>
 </div>
 </section>
@@ -252,7 +200,7 @@
 </div>
 <figure class="sw-img-box">
 <img src="assets/bs-electronics.jpg" alt="ESP32 breadboard showing the receiver and actuator control electronics for BeatSync">
-<figcaption class="sw-caption"><strong>Fig. 8</strong> The ESP32 #2 breadboard — receiver, actuator output control, and USB serial communication to the laptop Python bridge.</figcaption>
+<figcaption class="sw-caption"><strong>Fig. 4</strong> The ESP32 #2 breadboard — receiver, actuator output control, and USB serial communication to the laptop Python bridge.</figcaption>
 </figure>
 </div>
 </div>
@@ -263,8 +211,8 @@
 <div class="wrap">
 <div class="sw-two-col reverse">
 <figure class="sw-img-box">
-<img src="assets/bs-mixxx.jpg" alt="Mixxx DJ software running with two tracks loaded and BeatSync controls active">
-<figcaption class="sw-caption"><strong>Fig. 9</strong> Mixxx running live with two tracks loaded. Sensor data from the board controls playback; a custom JavaScript mapping streams BPM, beat phase, and key back to the hardware.</figcaption>
+<img src="assets/bs-mixxx-clean.jpg" alt="Mixxx DJ software running with two tracks loaded and BeatSync controls active">
+<figcaption class="sw-caption"><strong>Fig. 5</strong> Mixxx running live with two tracks loaded. Sensor data from the board controls playback; a custom JavaScript mapping streams BPM, beat phase, and key back to the hardware.</figcaption>
 </figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Software Integration</p>
@@ -302,8 +250,7 @@
 <section class="contact" id="contact"><div class="wrap"><h2>Get in touch</h2>
 <p>Recruiting for an internship or co-op? I'd love to hear from you at <a href="mailto:zoelahanas@berkeley.edu">zoelahanas@berkeley.edu</a>.</p>
 <div class="btns"><a class="btn primary" href="mailto:zoelahanas@berkeley.edu">Email me</a>
-<a class="btn" href="https://www.linkedin.com/in/zoe-lahanas" target="_blank" rel="noopener">LinkedIn</a>
-</div></div></section>
+<a class="btn" href="https://www.linkedin.com/in/zoe-lahanas" target="_blank" rel="noopener">LinkedIn</a></div></div></section>
 <footer>&copy; 2026 Zoe Lahanas</footer>
 
 <script>
