@@ -43,78 +43,124 @@
 </div>
 </section>
 
-<!-- SENSORS — board image + spec grid -->
+<!-- SENSORS -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Sensors</p>
-<h2 style="margin-bottom:28px">Three inputs, three skills</h2>
-<figure style="margin:0 0 28px">
-<div style="position:relative;max-width:660px;margin:0 auto">
+<h2 style="margin-bottom:24px">Three inputs, three skills</h2>
+<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:28px;align-items:start">
+
+<!-- Left: Crossfader (01) -->
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 01</p>
+<h3>Crossfader — Bela Trill Bar</h3>
+<p>Capacitive touch sensor that detects finger position along a linear strip via I2C. Its output maps directly to Mixxx's crossfader for smooth, continuous blending between tracks.</p>
+<ul class="sw-clean-list">
+<li>Far left: only Deck A audible</li>
+<li>Far right: only Deck B audible</li>
+<li>Intermediate positions blend both proportionally</li>
+<li>Touch position translated into MIDI in real time</li>
+</ul>
+</div>
+
+<!-- Center: board image with callout dots -->
+<div>
+<div style="position:relative">
 <img src="assets/bs-main-board.jpg" alt="Top-down view of the BeatSync main controller board" style="width:100%;display:block;border-radius:8px;border-top:4px solid var(--gold)">
-<!-- Crossfader callout (01) -->
 <div style="position:absolute;top:81%;left:47%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">01</div>
-<!-- Slider A callout (02) -->
 <div style="position:absolute;top:38%;left:8%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">02</div>
-<!-- Slider B callout (02) -->
 <div style="position:absolute;top:38%;left:91%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">02</div>
-<!-- Jog wheel A callout (03) -->
 <div style="position:absolute;top:30%;left:32%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">03</div>
-<!-- Jog wheel B callout (03) -->
 <div style="position:absolute;top:30%;left:64%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">03</div>
 </div>
-<figcaption class="sw-caption" style="text-align:center;max-width:660px;margin:6px auto 0"><strong>Fig. 2</strong> Top-down view of the main controller board — two jog wheels in the center, tempo sliders on each side, crossfader strip at the bottom.</figcaption>
-</figure>
-<div style="max-width:660px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-<div class="sw-spec-box" style="padding:10px 12px">
-<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:22px;height:22px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">01</div><h4 style="margin:0;font-size:13px">Crossfader</h4></div>
-<p style="font-size:12px;line-height:1.5;margin:0">Bela Trill Bar capacitive touch sensor via I2C. Sliding left fades to Deck A, right to Deck B — intermediate positions blend both simultaneously.</p>
+<figcaption class="sw-caption" style="text-align:center;margin-top:6px"><strong>Fig. 2</strong> Main controller board — jog wheels center, tempo sliders on each side, crossfader strip at the bottom.</figcaption>
 </div>
-<div class="sw-spec-box" style="padding:10px 12px">
-<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:22px;height:22px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">02</div><h4 style="margin:0;font-size:13px">Tempo Sliders</h4></div>
-<p style="font-size:12px;line-height:1.5;margin:0">Two linear potentiometers, one per deck. Analog voltage mapped to BPM offset in Mixxx. Adjustment range: ±16% of original song tempo.</p>
+
+<!-- Right: Tempo Sliders (02) + Jog Wheels (03) stacked -->
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 02</p>
+<h3>Tempo Sliders</h3>
+<p>Two linear potentiometers, one per deck. Analog voltage converted by the ESP32's ADC and mapped to a BPM offset in Mixxx.</p>
+<ul class="sw-clean-list">
+<li>Up = increase BPM, down = decrease</li>
+<li>Range: ±16% of original tempo</li>
+<li>Both decks adjusted independently</li>
+</ul>
 </div>
-<div class="sw-spec-box" style="padding:10px 12px">
-<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:22px;height:22px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">03</div><h4 style="margin:0;font-size:13px">Jog Wheels</h4></div>
-<p style="font-size:12px;line-height:1.5;margin:0">Two rotary encoders for playback position control. Clockwise seeks forward, counterclockwise seeks backward — used to align beat grids without changing tempo.</p>
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 03</p>
+<h3>Jog Wheels</h3>
+<p>Two rotary encoders for playback position control. The ESP32 detects rotation direction to scrub through the track.</p>
+<ul class="sw-clean-list">
+<li>Clockwise: seek forward</li>
+<li>Counterclockwise: seek backward</li>
+<li>Aligns beat grids without changing tempo</li>
+</ul>
 </div>
+</div>
+
 </div>
 </div>
 </section>
 
-<!-- ACTUATORS — feedback module image + spec grid -->
+<!-- ACTUATORS -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Actuators</p>
-<h2 style="margin-bottom:28px">Three outputs, one feedback loop</h2>
-<figure style="margin:0 0 28px">
-<div style="position:relative;max-width:660px;margin:0 auto">
-<img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module showing speaker, vibration motors, and LED strips" style="width:100%;display:block;border-radius:8px;border-top:4px solid var(--gold)">
-<!-- LED strip A callout (01) -->
+<h2 style="margin-bottom:24px">Three outputs, one feedback loop</h2>
+<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:28px;align-items:start">
+
+<!-- Left: RGB LEDs (01) + Vibration Motors (02) stacked -->
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="sw-panel">
+<p class="sw-eyebrow">Actuator 01</p>
+<h3>RGB LED Strips</h3>
+<p>Flash to each deck's beat and change color based on BPM difference between the two tracks.</p>
+<ul class="sw-clean-list">
+<li>Green: ≤2 BPM — matched, safe to crossfade</li>
+<li>Yellow: 2–10 BPM — adjust the sliders</li>
+<li>Red: &gt;10 BPM — tracks will clash</li>
+</ul>
+</div>
+<div class="sw-panel">
+<p class="sw-eyebrow">Actuator 02</p>
+<h3>Vibration Motors</h3>
+<p>Once tempos are matched, the motor for the leading deck pulses until its beat aligns with the other.</p>
+<ul class="sw-clean-list">
+<li>Triggers after tempo is matched</li>
+<li>Use jog wheels to seek into alignment</li>
+<li>Motor off = beats locked</li>
+</ul>
+</div>
+</div>
+
+<!-- Center: feedback module image with callout dots -->
+<div>
+<div style="position:relative">
+<img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module" style="width:100%;display:block;border-radius:8px;border-top:4px solid var(--gold)">
 <div style="position:absolute;top:58%;left:7%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">01</div>
-<!-- LED strip B callout (01) -->
 <div style="position:absolute;top:58%;left:91%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">01</div>
-<!-- Vibration motor A callout (02) -->
 <div style="position:absolute;top:22%;left:17%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">02</div>
-<!-- Vibration motor B callout (02) -->
 <div style="position:absolute;top:22%;left:81%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">02</div>
-<!-- Speaker callout (03) -->
 <div style="position:absolute;top:20%;left:49%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">03</div>
 </div>
-<figcaption class="sw-caption" style="text-align:center;max-width:660px;margin:6px auto 0"><strong>Fig. 3</strong> Top view of the feedback module — speaker grille in the center, two vibration motors on either side, LED strips at left and right.</figcaption>
-</figure>
-<div style="max-width:660px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-<div class="sw-spec-box" style="padding:10px 12px">
-<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:22px;height:22px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">01</div><h4 style="margin:0;font-size:13px">RGB LED Strips</h4></div>
-<p style="font-size:12px;line-height:1.5;margin:0">Flash to each deck's beat and change color based on BPM difference: green ≤2 BPM, yellow 2–10 BPM, red &gt;10 BPM. Visual tempo awareness without looking at the screen.</p>
+<figcaption class="sw-caption" style="text-align:center;margin-top:6px"><strong>Fig. 3</strong> Feedback module — speaker grille center, vibration motors on each side, LED strips at left and right.</figcaption>
 </div>
-<div class="sw-spec-box" style="padding:10px 12px">
-<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:22px;height:22px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">02</div><h4 style="margin:0;font-size:13px">Vibration Motors</h4></div>
-<p style="font-size:12px;line-height:1.5;margin:0">Once tempos are matched, the motor corresponding to the leading deck pulses until beats are aligned. Stops automatically on sync — motor off means beats are locked.</p>
+
+<!-- Right: Speaker (03) -->
+<div class="sw-panel">
+<p class="sw-eyebrow">Actuator 03</p>
+<h3>Mini Speaker</h3>
+<p>Provides auditory feedback based on the harmonic key compatibility of the two loaded tracks.</p>
+<ul class="sw-clean-list">
+<li>3 ascending notes: compatible keys — good mix</li>
+<li>2 descending notes: key conflict alert</li>
+<li>Key data streamed from Mixxx through the Python bridge</li>
+<li>Harmonic awareness without music theory knowledge</li>
+</ul>
 </div>
-<div class="sw-spec-box" style="padding:10px 12px">
-<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:22px;height:22px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0">03</div><h4 style="margin:0;font-size:13px">Mini Speaker</h4></div>
-<p style="font-size:12px;line-height:1.5;margin:0">Three ascending notes for harmonically compatible tracks. Two descending notes for a key conflict. Gives users harmonic awareness without music theory knowledge.</p>
-</div>
+
 </div>
 </div>
 </section>
