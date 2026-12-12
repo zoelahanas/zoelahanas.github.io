@@ -48,22 +48,43 @@
 <div class="wrap">
 <p class="sw-eyebrow">Sensors</p>
 <h2 style="margin-bottom:24px">Three inputs, three skills</h2>
-<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:28px;align-items:start">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
 
-<!-- Left: Crossfader (01) -->
+<!-- Left: 3 blurbs in 2-col sub-grid -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
 <div class="sw-panel">
 <p class="sw-eyebrow">Sensor 01</p>
 <h3>Crossfader — Bela Trill Bar</h3>
-<p>Capacitive touch sensor that detects finger position along a linear strip via I2C. Its output maps directly to Mixxx's crossfader for smooth, continuous blending between tracks.</p>
+<p>Capacitive touch sensor via I2C. Sliding left fades to Deck A, right to Deck B — intermediate positions blend both proportionally.</p>
 <ul class="sw-clean-list">
 <li>Far left: only Deck A audible</li>
 <li>Far right: only Deck B audible</li>
-<li>Intermediate positions blend both proportionally</li>
 <li>Touch position translated into MIDI in real time</li>
 </ul>
 </div>
+<div class="sw-panel">
+<p class="sw-eyebrow">Sensor 02</p>
+<h3>Tempo Sliders</h3>
+<p>Two linear potentiometers, one per deck. Analog voltage mapped to a BPM offset in Mixxx.</p>
+<ul class="sw-clean-list">
+<li>Up = increase BPM, down = decrease</li>
+<li>Range: ±16% of original tempo</li>
+<li>Both decks adjusted independently</li>
+</ul>
+</div>
+<div class="sw-panel" style="grid-column:1/-1">
+<p class="sw-eyebrow">Sensor 03</p>
+<h3>Jog Wheels — Rotary Encoders</h3>
+<p>Two rotary encoders for playback position control. The ESP32 detects rotation direction to scrub through each track independently — the key tool for aligning beat grids without touching the tempo sliders.</p>
+<ul class="sw-clean-list">
+<li>Clockwise: seek forward through the track</li>
+<li>Counterclockwise: seek backward</li>
+<li>Beat alignment — not just tempo matching — is the core skill BeatSync trains</li>
+</ul>
+</div>
+</div>
 
-<!-- Center: board image with callout dots -->
+<!-- Right: board image with callout dots -->
 <div>
 <div style="position:relative">
 <img src="assets/bs-main-board.jpg" alt="Top-down view of the BeatSync main controller board" style="width:100%;display:block;border-radius:8px;border-top:4px solid var(--gold)">
@@ -73,31 +94,7 @@
 <div style="position:absolute;top:30%;left:32%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">03</div>
 <div style="position:absolute;top:30%;left:64%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">03</div>
 </div>
-<figcaption class="sw-caption" style="text-align:center;margin-top:6px"><strong>Fig. 2</strong> Main controller board — jog wheels center, tempo sliders on each side, crossfader strip at the bottom.</figcaption>
-</div>
-
-<!-- Right: Tempo Sliders (02) + Jog Wheels (03) stacked -->
-<div style="display:flex;flex-direction:column;gap:24px">
-<div class="sw-panel">
-<p class="sw-eyebrow">Sensor 02</p>
-<h3>Tempo Sliders</h3>
-<p>Two linear potentiometers, one per deck. Analog voltage converted by the ESP32's ADC and mapped to a BPM offset in Mixxx.</p>
-<ul class="sw-clean-list">
-<li>Up = increase BPM, down = decrease</li>
-<li>Range: ±16% of original tempo</li>
-<li>Both decks adjusted independently</li>
-</ul>
-</div>
-<div class="sw-panel">
-<p class="sw-eyebrow">Sensor 03</p>
-<h3>Jog Wheels</h3>
-<p>Two rotary encoders for playback position control. The ESP32 detects rotation direction to scrub through the track.</p>
-<ul class="sw-clean-list">
-<li>Clockwise: seek forward</li>
-<li>Counterclockwise: seek backward</li>
-<li>Aligns beat grids without changing tempo</li>
-</ul>
-</div>
+<figcaption class="sw-caption" style="margin-top:6px"><strong>Fig. 2</strong> Main controller board — jog wheels center, tempo sliders on each side, crossfader strip at the bottom.</figcaption>
 </div>
 
 </div>
@@ -109,17 +106,17 @@
 <div class="wrap">
 <p class="sw-eyebrow">Actuators</p>
 <h2 style="margin-bottom:24px">Three outputs, one feedback loop</h2>
-<div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:28px;align-items:start">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
 
-<!-- Left: RGB LEDs (01) + Vibration Motors (02) stacked -->
-<div style="display:flex;flex-direction:column;gap:24px">
+<!-- Left: 3 blurbs in 2-col sub-grid -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 01</p>
 <h3>RGB LED Strips</h3>
 <p>Flash to each deck's beat and change color based on BPM difference between the two tracks.</p>
 <ul class="sw-clean-list">
-<li>Green: ≤2 BPM — matched, safe to crossfade</li>
-<li>Yellow: 2–10 BPM — adjust the sliders</li>
+<li>Green: ≤2 BPM — safe to crossfade</li>
+<li>Yellow: 2–10 BPM — adjust sliders</li>
 <li>Red: &gt;10 BPM — tracks will clash</li>
 </ul>
 </div>
@@ -128,14 +125,24 @@
 <h3>Vibration Motors</h3>
 <p>Once tempos are matched, the motor for the leading deck pulses until its beat aligns with the other.</p>
 <ul class="sw-clean-list">
-<li>Triggers after tempo is matched</li>
+<li>Triggers only after tempo is matched</li>
 <li>Use jog wheels to seek into alignment</li>
 <li>Motor off = beats locked</li>
 </ul>
 </div>
+<div class="sw-panel" style="grid-column:1/-1">
+<p class="sw-eyebrow">Actuator 03</p>
+<h3>Mini Speaker — Harmonic Compatibility</h3>
+<p>Provides auditory feedback based on the harmonic key compatibility of the two loaded tracks — giving users awareness that professional DJs develop over years of experience.</p>
+<ul class="sw-clean-list">
+<li>3 ascending notes: compatible keys — good mix</li>
+<li>2 descending notes: key conflict alert</li>
+<li>Key data streamed from Mixxx through the Python bridge to ESP32 #2</li>
+</ul>
+</div>
 </div>
 
-<!-- Center: feedback module image with callout dots -->
+<!-- Right: feedback module image with callout dots -->
 <div>
 <div style="position:relative">
 <img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module" style="width:100%;display:block;border-radius:8px;border-top:4px solid var(--gold)">
@@ -145,20 +152,7 @@
 <div style="position:absolute;top:22%;left:81%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">02</div>
 <div style="position:absolute;top:20%;left:49%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#fdb515;color:#1a1a1a;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.5)">03</div>
 </div>
-<figcaption class="sw-caption" style="text-align:center;margin-top:6px"><strong>Fig. 3</strong> Feedback module — speaker grille center, vibration motors on each side, LED strips at left and right.</figcaption>
-</div>
-
-<!-- Right: Speaker (03) -->
-<div class="sw-panel">
-<p class="sw-eyebrow">Actuator 03</p>
-<h3>Mini Speaker</h3>
-<p>Provides auditory feedback based on the harmonic key compatibility of the two loaded tracks.</p>
-<ul class="sw-clean-list">
-<li>3 ascending notes: compatible keys — good mix</li>
-<li>2 descending notes: key conflict alert</li>
-<li>Key data streamed from Mixxx through the Python bridge</li>
-<li>Harmonic awareness without music theory knowledge</li>
-</ul>
+<figcaption class="sw-caption" style="margin-top:6px"><strong>Fig. 3</strong> Feedback module — speaker grille center, vibration motors on each side, LED strips at left and right.</figcaption>
 </div>
 
 </div>
