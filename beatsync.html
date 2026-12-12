@@ -34,49 +34,54 @@
 </div>
 </section>
 
-<!-- VIDEO PREVIEW -->
+<!-- VIDEO -->
 <section>
 <div class="wrap">
-<a href="https://drive.google.com/file/d/1m_Ol6gVoDM0_2ipPySqtXTxeKy-U-J-q/view?usp=sharing" target="_blank" rel="noopener" style="display:block;position:relative;border-radius:12px;overflow:hidden;border-top:4px solid var(--gold);text-decoration:none">
-<img src="assets/bs-hero.jpg" alt="Watch the BeatSync demo video" style="width:100%;display:block;opacity:0.55;max-height:420px;object-fit:cover">
-<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.25)">
-<div style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;margin-bottom:14px;backdrop-filter:blur(4px)">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="white"><polygon points="6,3 20,12 6,21"/></svg>
-</div>
-<p style="color:white;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;margin:0 0 4px;letter-spacing:0.01em">Watch Demo</p>
-<p style="color:rgba(255,255,255,0.7);font-family:'Bricolage Grotesque',sans-serif;font-size:14px;margin:0">4 min 46 sec · ME100 Final Presentation</p>
-</div>
-</a>
+<video controls poster="assets/bs-hero.jpg" style="width:100%;border-radius:12px;border-top:4px solid var(--gold);display:block;background:#000">
+<source src="assets/bs-demo.mp4" type="video/mp4">
+</video>
 </div>
 </section>
 
-<!-- SENSORS -->
+<!-- SENSORS — board image + spec grid -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Sensors</p>
-<h2>Three inputs, three skills</h2>
+<h2 style="margin-bottom:28px">Three inputs, three skills</h2>
+<figure style="margin:0 0 28px">
+<img src="assets/bs-main-board.jpg" alt="Top-down view of the BeatSync main controller board" style="width:100%;max-width:660px;display:block;margin:0 auto;border-radius:8px;border-top:4px solid var(--gold)">
+<figcaption class="sw-caption" style="text-align:center;max-width:660px;margin:8px auto 0"><strong>Fig. 2</strong> Top-down view of the main controller board — two jog wheels in the center, tempo sliders on each side, crossfader strip at the bottom.</figcaption>
+</figure>
+<div class="sw-spec-grid">
+<div class="sw-spec-box">
+<h4>Crossfader</h4>
+<p>Bela Trill Bar capacitive touch sensor via I2C. Sliding left fades to Deck A, right to Deck B — intermediate positions blend both simultaneously.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Tempo Sliders</h4>
+<p>Two linear potentiometers, one per deck. Analog voltage mapped to BPM offset in Mixxx. Adjustment range: ±16% of original song tempo.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Jog Wheels</h4>
+<p>Two rotary encoders for playback position control. Clockwise seeks forward, counterclockwise seeks backward — used to align beat grids without changing tempo.</p>
+</div>
+</div>
 </div>
 </section>
 
 <!-- SENSOR 01 — CROSSFADER -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col">
 <div class="sw-panel">
 <p class="sw-eyebrow">Sensor 01</p>
 <h3>Crossfader — Bela Trill Bar</h3>
-<p>The crossfader is a Bela Trill Bar, a capacitive touch sensor that detects finger position along a linear strip via I2C. Its output maps directly to Mixxx's crossfader, giving the user smooth, continuous control over the blend between two tracks.</p>
+<p style="max-width:60ch">The crossfader is a Bela Trill Bar, a capacitive touch sensor that detects finger position along a linear strip via I2C. Its output maps directly to Mixxx's crossfader, giving the user smooth, continuous control over the blend between two tracks.</p>
 <ul class="sw-clean-list">
 <li>Far left: only Deck A is audible</li>
 <li>Far right: only Deck B is audible</li>
 <li>Any intermediate position: both decks blend proportionally</li>
 <li>Touch position is read continuously and translated into a MIDI value sent to Mixxx in real time</li>
 </ul>
-</div>
-<figure class="sw-img-box">
-<img src="assets/bs-main-board.jpg" alt="Top-down view of the BeatSync main controller board showing jog wheels, tempo sliders, and crossfader slot">
-<figcaption class="sw-caption"><strong>Fig. 2</strong> Top-down view of the main controller board — two jog wheels in the center, tempo sliders on each side, and the crossfader strip at the bottom.</figcaption>
-</figure>
 </div>
 </div>
 </section>
@@ -116,11 +121,29 @@
 </div>
 </section>
 
-<!-- ACTUATORS -->
+<!-- ACTUATORS — feedback module image + spec grid -->
 <section>
 <div class="wrap">
 <p class="sw-eyebrow">Actuators</p>
-<h2>Three outputs, one feedback loop</h2>
+<h2 style="margin-bottom:28px">Three outputs, one feedback loop</h2>
+<figure style="margin:0 0 28px">
+<img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module showing speaker, vibration motors, and LED strips" style="width:100%;max-width:660px;display:block;margin:0 auto;border-radius:8px;border-top:4px solid var(--gold)">
+<figcaption class="sw-caption" style="text-align:center;max-width:660px;margin:8px auto 0"><strong>Fig. 3</strong> Top view of the feedback module — speaker grille in the center, two vibration motors on either side, LED strips at left and right.</figcaption>
+</figure>
+<div class="sw-spec-grid">
+<div class="sw-spec-box">
+<h4>RGB LED Strips</h4>
+<p>Flash to each deck's beat and change color based on BPM difference: green ≤2 BPM, yellow 2–10 BPM, red &gt;10 BPM. Visual tempo awareness without looking at the screen.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Vibration Motors</h4>
+<p>Once tempos are matched, the motor corresponding to the leading deck pulses until beats are aligned. Stops automatically on sync — motor off means beats are locked.</p>
+</div>
+<div class="sw-spec-box">
+<h4>Mini Speaker</h4>
+<p>Three ascending notes for harmonically compatible tracks. Two descending notes for a key conflict. Gives users harmonic awareness without music theory knowledge.</p>
+</div>
+</div>
 </div>
 </section>
 
@@ -145,15 +168,10 @@
 <!-- ACTUATOR 02 — VIBRATION -->
 <section class="sw-reveal">
 <div class="wrap">
-<div class="sw-two-col reverse">
-<figure class="sw-img-box">
-<img src="assets/bs-feedback-module.jpg" alt="Top view of the BeatSync feedback module showing speaker, vibration motors, and LED strips">
-<figcaption class="sw-caption"><strong>Fig. 3</strong> Top view of the feedback module — speaker grille in the center, two vibration motors on either side, LED strips at left and right.</figcaption>
-</figure>
 <div class="sw-panel">
 <p class="sw-eyebrow">Actuator 02</p>
 <h3>Vibration Motors — Beat Alignment Feedback</h3>
-<p>Once the tempo sliders bring the two tracks within range, the vibration motors take over — signaling a subtler problem: even when tempos match, the actual beats of the two songs may not land at the same moment.</p>
+<p style="max-width:60ch">Once the tempo sliders bring the two tracks within range, the vibration motors take over — signaling a subtler problem: even when tempos match, the actual beats of the two songs may not land at the same moment.</p>
 <ul class="sw-clean-list">
 <li>Triggers only after tempos are matched — the next level of correction</li>
 <li>The motor corresponding to the leading deck pulses until its beat aligns with the other</li>
@@ -161,7 +179,6 @@
 <li>Motors stop automatically once beat phases are synchronized</li>
 <li>Motor off = confirmed alignment — no screen check needed</li>
 </ul>
-</div>
 </div>
 </div>
 </section>
